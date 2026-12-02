@@ -1,5 +1,6 @@
 package com.davaticam.practica7.model;
 
+import com.davaticam.practica7.enumModel.NivelCurso;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -33,7 +34,7 @@ public class Modulo {
 
     @Enumerated(EnumType.STRING)
     @Column(length = 50, nullable = false, name = "nivel_curso")
-    private String nivelCurso;
+    private NivelCurso nivelCurso;
 
     @Column(nullable = false)
     private boolean optativo;
@@ -54,7 +55,7 @@ public class Modulo {
         return this.nombre + " se imparte en " + this.cursos.size() + " cursos: " + joiner;
     }
 
-    public Modulo(String nombre, String codigo, int horasSemanales, int horasTotales, String nivelCurso, boolean optativo, boolean activo) {
+    public Modulo(String nombre, String codigo, int horasSemanales, int horasTotales, NivelCurso nivelCurso, boolean optativo, boolean activo) {
         this.nombre = nombre;
         this.codigo = codigo;
         this.horasSemanales = horasSemanales;
