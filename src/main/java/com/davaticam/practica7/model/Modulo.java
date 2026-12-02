@@ -8,6 +8,7 @@ import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.StringJoiner;
 
 @Entity
 @Data
@@ -24,14 +25,14 @@ public class Modulo {
     @Column(length = 4, nullable = false, unique = true)
     private String codigo;
 
-    @Column(nullable = false, name = 'horas_semanales')
+    @Column(nullable = false, name = "horas_semanales")
     private int horasSemanales;
 
-    @Column(nullable = false, name = 'horas_totales')
+    @Column(nullable = false, name = "horas_totales")
     private int horasTotales;
 
     @Enumerated(EnumType.STRING)
-    @Column(length = 50, nullable = false, name = 'nivel_curso')
+    @Column(length = 50, nullable = false, name = "nivel_curso")
     private String nivelCurso;
 
     @Column(nullable = false)
@@ -44,6 +45,14 @@ public class Modulo {
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<Curso> cursos = new ArrayList<>();
+
+    public String showCursos(){
+        StringJoiner joiner = new StringJoiner(",", "[", "]");
+        for (Curso c : this.cursos){
+            joiner.add(c.getNombre());
+        }
+        return this.nombre + " se imparte en " + this.cursos.size() + " cursos: " + joiner;
+    }
 
     public Modulo(String nombre, String codigo, int horasSemanales, int horasTotales, String nivelCurso, boolean optativo, boolean activo) {
         this.nombre = nombre;

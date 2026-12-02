@@ -9,6 +9,7 @@ import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.StringJoiner;
 
 @Entity
 @Table(name= "curso")
@@ -40,8 +41,14 @@ public class Curso {
     @ManyToMany()
     @JoinTable(
             name = "curso_modulo",
-            joinColumns = @JoinColumn(name = "id_curso"),
-            inverseJoinColumns = @JoinColumn(name = "id_modulo")
+            joinColumns = @JoinColumn(
+                    name = "id_curso",
+                    foreignKey = @ForeignKey(name = "FK_CURSOS")
+            ),
+            inverseJoinColumns = @JoinColumn(
+                    name = "id_modulo",
+                    foreignKey = @ForeignKey(name = "FK_MODULOS")
+            )
     )
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
@@ -61,6 +68,14 @@ public class Curso {
         }
     }
 
+    public String showAlumnos(){
+        StringJoiner joiner = new StringJoiner(",", "[","]");
+        for(Alumno alumno : this.alumnos){
+            joiner.add(alumno.getNombre() + " " + alumno.getApellidos());
+        }
+        return this.nombre + " tiene un total de " + this.alumnos.size() + " alumnos: " + joiner;
+    }
+
     public void addModulo(Modulo modulo){
         if(modulo != null && !this.modulos.contains(modulo)){
             this.modulos.add(modulo);
@@ -72,6 +87,14 @@ public class Curso {
         if(modulo != null && this.modulos.remove(modulo)){
             modulo.getCursos().remove(this);
         }
+    }
+
+    public String showModulos(){
+        StringJoiner joiner = new StringJoiner(",", "[","]");
+        for(Modulo modulo : this.modulos){
+            joiner.add(modulo.getNombre() + " " + modulo.getCodigo());
+        }
+        return this.nombre + " tiene un total de " + this.modulos.size() + " modulos: " + joiner;
     }
 
     public Curso(String nombre, String ciclo, String aula, Turno turno) {

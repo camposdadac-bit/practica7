@@ -9,7 +9,7 @@ import lombok.ToString;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name= 'alumno')
+@Table(name= "alumno")
 @Data
 @NoArgsConstructor
 public class Alumno {
@@ -29,7 +29,7 @@ public class Alumno {
     @Column(length = 100, nullable = false, unique = true)
     private String email;
 
-    @Column(precision = 4, scale = 2, nullable = false, name = 'nota_media_curso_anterior')
+    @Column(precision = 4, scale = 2, nullable = false, name = "nota_media_curso_anterior")
     private BigDecimal notaMediaCursoAnterior;
 
     @ManyToOne
@@ -42,12 +42,12 @@ public class Alumno {
     private Curso curso;
 
 
-    public Alumno(int nia, String nombre, String apellidos, String email, double notaMediaCursoAnterior) {
+    public Alumno(int nia, String nombre, String apellidos, String email, double notaMediaCursoAnterior, Curso curso) {
         this.nia = nia;
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.email = email;
         this.notaMediaCursoAnterior = BigDecimal.valueOf(notaMediaCursoAnterior);
-
+        this.curso = curso;
     }
 }
