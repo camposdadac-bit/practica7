@@ -1,0 +1,47 @@
+package com.davaticam.practica7.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Data
+@Table(name = "modulo")
+@NoArgsConstructor
+public class Modulo {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private int id;
+
+    @Column(length = 50, nullable = false)
+    private String nombre;
+
+    @Column(length = 4, nullable = false, unique = true)
+    private String codigo;
+
+    @Column(nullable = false, name = 'horas_semanales')
+    private int horasSemanales;
+
+    @Column(nullable = false, name = 'horas_totales')
+    private int horasTotales;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 50, nullable = false, name = 'nivel_curso')
+    private String nivelCurso;
+
+    @Column(nullable = false)
+    private boolean optativo;
+
+    @Column(nullable = false)
+    private boolean activo;
+
+    @ManyToMany(mappedBy = "modulos")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<Curso> cursos = new ArrayList<>();
+}

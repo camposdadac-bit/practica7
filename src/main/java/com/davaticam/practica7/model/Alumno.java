@@ -1,0 +1,40 @@
+package com.davaticam.practica7.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+import java.math.BigDecimal;
+
+@Entity
+@Table(name= 'alumno')
+@Data
+@NoArgsConstructor
+public class Alumno {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private int nia;
+
+    @Column(length = 50, nullable = false)
+    private String nombre;
+
+    @Column(length = 100, nullable = false)
+    private String apellidos;
+
+    @Column(length = 100, nullable = false, unique = true)
+    private String email;
+
+    @Column(precision = 4, scale = 2, nullable = false, name = 'nota_media_curso_anterior')
+    private BigDecimal notaMediaCursoAnterior;
+
+    @ManyToOne
+    @JoinColumn(
+            name = "id_curso",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "FK_ALUMNO_CURSO"))
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Curso curso;
+}
