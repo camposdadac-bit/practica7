@@ -14,7 +14,10 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class Alumno {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(nullable = false, unique = true)
     private int nia;
 
     @Column(length = 50, nullable = false)
@@ -37,4 +40,14 @@ public class Alumno {
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private Curso curso;
+
+
+    public Alumno(int nia, String nombre, String apellidos, String email, double notaMediaCursoAnterior) {
+        this.nia = nia;
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.email = email;
+        this.notaMediaCursoAnterior = BigDecimal.valueOf(notaMediaCursoAnterior);
+
+    }
 }

@@ -15,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 public class Modulo {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     @Column(length = 50, nullable = false)
@@ -44,4 +44,14 @@ public class Modulo {
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<Curso> cursos = new ArrayList<>();
+
+    public Modulo(String nombre, String codigo, int horasSemanales, int horasTotales, String nivelCurso, boolean optativo, boolean activo) {
+        this.nombre = nombre;
+        this.codigo = codigo;
+        this.horasSemanales = horasSemanales;
+        this.horasTotales = horasTotales;
+        this.nivelCurso = nivelCurso;
+        this.optativo = optativo;
+        this.activo = activo;
+    }
 }

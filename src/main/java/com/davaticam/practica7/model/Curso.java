@@ -16,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 public class Curso {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     @Column(length = 50, nullable = false)
@@ -72,5 +72,12 @@ public class Curso {
         if(modulo != null && this.modulos.remove(modulo)){
             modulo.getCursos().remove(this);
         }
+    }
+
+    public Curso(String nombre, String ciclo, String aula, Turno turno) {
+        this.nombre = nombre;
+        this.ciclo = ciclo;
+        this.aula = aula;
+        this.turno = turno;
     }
 }
